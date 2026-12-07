@@ -1,0 +1,14 @@
+node_modules/
+dist/
+coverage/
+.turbo/
+.env
+.env.local
+*.log
+.DS_Store
+supabase/.temp/
+supabase/.branches/
+
+# Server-only files: filled env files and database backups.
+deploy/env/*.env
+deploy/backups/

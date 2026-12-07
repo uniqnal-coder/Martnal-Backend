@@ -1,0 +1,22 @@
+# TLS from Let's Encrypt (with Cloudflare in front, use SSL mode "Full (strict)").
+{$API_HOST} {
+	encode zstd gzip
+	# Pictures are up to 8 MB; leave room for the multipart envelope.
+	request_body {
+		max_size 10MB
+	}
+	# Metrics are for the monitoring server only (it sends the METRICS_TOKEN too).
+	@metrics path /api/v1/metrics
+	handle @metrics {
+		@outside not remote_ip private_ranges
+		respond @outside 404
+		reverse_proxy api:4000
+	}
+	reverse_proxy api:4000 {
+		header_up X-Request-Id {http.request.uuid}
+	}
+	header {
+		-Server
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+	}
+}

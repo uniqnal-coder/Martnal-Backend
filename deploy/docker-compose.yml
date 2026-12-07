@@ -1,0 +1,38 @@
+# MartNal production stack on one Docker host (e.g. a DigitalOcean droplet), like the other Nal
+# backends. Supabase (database, auth, storage) is Supabase Cloud; Caddy terminates TLS with
+# Let's Encrypt; the app and the dashboard talk to https://$API_HOST/api/v1.
+#   cd /opt/martnal/backend/deploy && docker compose build && docker compose up -d
+name: martnal
+
+services:
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports: ['80:80', '443:443']
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    environment:
+      API_HOST: ${API_HOST:-api.martnal.com}
+    depends_on: [api]
+
+  api:
+    build:
+      context: ..
+      target: api
+    restart: unless-stopped
+    env_file: env/api.env
+    environment:
+      NODE_ENV: production
+    expose: ['4000']
+    deploy:
+      resources:
+        limits: { memory: 768m }
+    logging:
+      driver: json-file
+      options: { max-size: '20m', max-file: '5' }
+
+volumes:
+  caddy-data:
+  caddy-config:

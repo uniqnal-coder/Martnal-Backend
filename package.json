@@ -1,0 +1,27 @@
+{
+  "name": "martnal-backend",
+  "private": true,
+  "packageManager": "pnpm@12.9.1",
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev --parallel",
+    "lint": "turbo run lint",
+    "test": "turbo run test",
+    "typecheck": "turbo run typecheck",
+    "format": "prettier --write \"**/*.{ts,json,md,yml}\"",
+    "test:db": "node supabase/tests/db.test.mjs",
+    "db:types": "supabase gen types typescript --local > packages/shared/src/database.types.ts",
+    "openapi": "pnpm --filter @martnal/api openapi"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.5.8",
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.4",
+    "eslint": "^10.12.0",
+    "prettier": "^3.9.9",
+    "supabase": "^2.119.0",
+    "turbo": "^2.11.7",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.71.0"
+  }
+}

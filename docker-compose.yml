@@ -1,0 +1,11 @@
+# Local development: the API in Docker (optional - `pnpm dev` is usually enough).
+# Supabase runs in the cloud, or locally with `pnpm exec supabase start`.
+services:
+  api:
+    build: { context: ., target: api }
+    env_file: apps/api/.env
+    environment:
+      NODE_ENV: development
+      LOG_FORMAT: text
+    ports:
+      - '4000:4000'

@@ -1,0 +1,11 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+
+allowBuilds:
+  "@nestjs/core": true
+  unrs-resolver: true
+  "@scarf/scarf": false
+  supabase: true
+  "@parcel/watcher": true
+  sharp: true
